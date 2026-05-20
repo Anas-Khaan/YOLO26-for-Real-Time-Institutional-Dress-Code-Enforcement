@@ -1,0 +1,35 @@
+# Local secrets
+.env
+*.key
+
+# Conda / virtual environments
+.conda/
+.venv/
+venv/
+env/
+
+# Python cache and tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Training data and generated model artifacts
+datasets/
+runs/
+weights/
+*.pt
+*.onnx
+*.engine
+
+# Logs and temporary files
+*.log
+tmp/
+temp/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
