@@ -1,0 +1,10 @@
+path: C:\Users\Lab User\Desktop\New folder\3rd semester\AI for Machines\Final Exam\YOLO26-for-Real-Time-Institutional-Dress-Code-Enforcement\datasets\final_dataset
+train: images/train
+val: images/valid
+test: images/test
+names:
+- shorts
+- open_footwear
+- shoe
+- pants
+- person

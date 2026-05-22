@@ -80,11 +80,29 @@ def is_standing_full_body(
     )
 
 
+def open_video_source(source_arg: str) -> tuple[cv2.VideoCapture, str]:
+    if source_arg.lower() != "auto":
+        source = int(source_arg) if source_arg.isdigit() else source_arg
+        cap = cv2.VideoCapture(source)
+        return cap, source_arg
+
+    for camera_index in range(5):
+        cap = cv2.VideoCapture(camera_index)
+        if cap.isOpened():
+            ok, _ = cap.read()
+            if ok:
+                print(f"Using camera source: {camera_index}")
+                return cap, str(camera_index)
+        cap.release()
+
+    return cv2.VideoCapture(-1), "auto"
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Real-time dress-code access-control demo.")
     parser.add_argument("--model", default="runs/dress_code/yolo26_finetune_improved/weights/best.pt")
     parser.add_argument("--person-model", default="yolo26n.pt", help="Pretrained COCO model used only for person detection.")
-    parser.add_argument("--source", default="0", help="Camera index or video path.")
+    parser.add_argument("--source", default="0", help="Camera index, video path, or 'auto'.")
     parser.add_argument("--conf", type=float, default=0.35)
     parser.add_argument("--person-conf", type=float, default=0.55)
     parser.add_argument("--frames", type=int, default=5, help="Consecutive frames before alarm/door decision.")
@@ -100,14 +118,14 @@ def main() -> None:
     if not model_path.exists():
         raise SystemExit(f"Model not found: {model_path}")
 
-    source = int(args.source) if args.source.isdigit() else args.source
     model = YOLO(str(model_path))
     person_model = YOLO(args.person_model)
     device = 0 if torch.cuda.is_available() else "cpu"
 
-    cap = cv2.VideoCapture(source)
+    cap, selected_source = open_video_source(args.source)
     if not cap.isOpened():
         raise SystemExit(f"Could not open source: {args.source}")
+    print(f"Camera opened: {selected_source}")
 
     recent_bad = deque(maxlen=args.frames)
     recent_clear = deque(maxlen=args.frames)

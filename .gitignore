@@ -1,5 +1,6 @@
 # Local secrets
 .env
+.env.example
 *.key
 
 # Conda / virtual environments
@@ -15,13 +16,37 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 
-# Training data and generated model artifacts
-datasets/
-runs/
-weights/
+# Dataset is intentionally included for this project submission.
+
+# Generated model artifacts: include only the final run.
+runs/*
+!runs/dress_code/
+runs/dress_code/*
+!runs/dress_code/yolo26s_final_dataset_960/
+!runs/dress_code/yolo26s_final_dataset_960/**
+/weights/
 *.pt
+!yolo26n.pt
+!runs/dress_code/yolo26s_final_dataset_960/weights/best.pt
 *.onnx
 *.engine
+
+# Keep only the project scripts needed for training/evaluation/demo.
+scripts/*
+!scripts/access_control_demo.py
+!scripts/train.py
+!scripts/count_yolo_classes.py
+!scripts/build_final_dataset.py
+!scripts/append_yolo_dataset.py
+!scripts/merge_yolo_datasets.py
+!scripts/remap_open_footwear_dataset.py
+!scripts/check_cameras.py
+
+# Local launchers and report drafts are kept out of the GitHub submission set.
+run_final_demo.ps1
+run_final_demo.bat
+FINAL_REPORT.md
+FINAL_REPORT.tex
 
 # Logs and temporary files
 *.log

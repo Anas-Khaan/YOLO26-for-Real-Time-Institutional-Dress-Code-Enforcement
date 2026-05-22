@@ -1,4 +1,7 @@
-ultralytics
-roboflow
-opencv-python
-pygame
+ultralytics>=8.4.51
+torch>=2.5.0
+torchvision>=0.20.0
+opencv-python>=4.10.0
+PyYAML>=6.0
+python-dotenv>=1.0.0
+roboflow>=1.1.0
